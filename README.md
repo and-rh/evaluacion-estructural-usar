@@ -22,10 +22,11 @@ Las evaluaciones se guardan solo en el aparato y no se envían a ninguna parte. 
 
 ## Lo que falta
 
-- Criterio para edificios chilenos de muros de hormigón, albañilería confinada y adobe.
-- Carga que resiste el pino radiata. Las cargas de la guía son para pino oregón N° 1.
+- Criterio para edificios chilenos de muros de hormigón.
+- Validar las fichas de albañilería confinada y adobe, hechas con estudios de terremotos.
+- Validar el factor para pino radiata (58%). Las cargas de la guía son para pino oregón N° 1, y el factor sale de comparar dos normas distintas.
 - Límites de alerta y alarma por movimiento. Los manuales revisados no los dan: los fija el ingeniero.
-- Cotejar con el documento original las citas de FEMA 1C, NIST e INSARAG 2026-2030, marcadas con línea punteada.
+- Cotejar con el documento original las citas de FEMA 1C y 306, NIST, INSARAG 2026-2030, NCh 1198 y los estudios de albañilería confinada y adobe, marcadas con línea punteada.
 
 Los niveles "Atención", "Peligro" y "No entrar" de cada respuesta son criterio de esta guía, no de un manual.
 
@@ -33,7 +34,8 @@ Los niveles "Atención", "Peligro" y "No entrar" de cada respuesta son criterio 
 
 - Guía de campo del especialista en estructuras, Cuerpo de Ingenieros de EE.UU. y FEMA, edición 9 (GOA 2022).
 - Manuales Búsqueda y Rescate Urbano (BRU) y Rescate Urbano Pesado en Estructuras Colapsadas (RUPEC), Academia Nacional de Bomberos de Chile.
-- FEMA, módulo 1C; NIST GCR 12-917-18; guías INSARAG 2026-2030.
+- FEMA, módulo 1C; NIST GCR 12-917-18; guías INSARAG 2026-2030; FEMA 306.
+- Brzev, Astroza y Moroni (2010), albañilería confinada en el terremoto de Chile; Blondet, Villa García y Brzev (2003), adobe; NCh 1198:2014 según INFOR (2020), pino radiata.
 
 Cada dato lleva su cita y página. La guía no es una publicación oficial de esas instituciones.
 
