@@ -4,7 +4,7 @@ Este repositorio **no** tiene licencia abierta.
 
 ## Lo que es propio
 
-© 2027 and-rh. Todos los derechos reservados sobre lo creado para esta guía, en la medida en que la ley lo protege:
+© 2027 Andre Hernan Vargas Peña (@andrh10). Todos los derechos reservados sobre lo creado para esta guía, en la medida en que la ley lo protege:
 
 - La redacción propia de las preguntas, fichas y resultados, su selección y su orden.
 - Los dibujos propios.
