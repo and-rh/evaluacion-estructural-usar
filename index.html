@@ -159,6 +159,40 @@ const DIF=[
 ['Flecha de entrada','BRU: dentro del cuadro. GOA: al lado. [B4:21] [G:1-23]','Acuérdalo con el grupo'],
 ['Marcaje internacional','INSARAG identifica el sitio y el trabajo hecho, no la estabilidad. El BRU la pide a todos los grupos en Chile y enseña además el cuadro de riesgo de FEMA. [B2:25] [B2:34] [B4:21]','Pinta las dos, salvo que la autoridad pida otra cosa']];
 
+// Aviso de derechos. Para cambiar a nombre de quién va, edita solo TITULAR y vuelve a generar la página.
+// De aquí salen la página "Derechos y fuentes", la línea al pie de la guía y el archivo LICENSE.md.
+const TITULAR='and-rh',ANIO='2027';
+const DERECHOS=[
+['Lo que es propio','© '+ANIO+' '+TITULAR+'. Todos los derechos reservados sobre lo creado para esta guía, en la medida en que la ley lo protege:',[
+ 'La redacción propia de las preguntas, fichas y resultados, su selección y su orden.',
+ 'Los dibujos propios.',
+ 'El código de la evaluación, los cálculos y el informe.',
+ 'El diseño de las pantallas.']],
+['Lo que puedes hacer','Sin pedir permiso puedes:',[
+ 'Abrir la guía, guardarla en tu teléfono y consultarla.',
+ 'Compartir el enlace oficial.']],
+['Lo que necesita permiso escrito','Salvo lo que la ley o las condiciones de GitHub ya permiten, necesitas autorización escrita del titular para:',[
+ 'Copiar, modificar o volver a publicar la guía, entera o en parte.',
+ 'Usar sus textos, dibujos o código en otra página, aplicación o curso.',
+ 'Venderla o cobrar por usarla.',
+ 'Presentarla como propia o quitar este aviso.']],
+['Lo que no es propio','Este aviso no reclama derechos sobre el material de otros. Cada fuente sigue siendo de sus autores y conserva sus propias condiciones:',[
+ 'Manual del curso Búsqueda y Rescate Urbano (BRU), de la Academia Nacional de Bomberos de Chile.',
+ 'Manual del curso Rescate Urbano Pesado en Estructuras Colapsadas (RUPEC), © 2022 Academia Nacional de Bomberos de Chile.',
+ 'Guía de campo del especialista en estructuras (GOA 2022), del Cuerpo de Ingenieros del Ejército de EE.UU. y FEMA.',
+ 'FEMA, módulo 1C y FEMA 306, y las guías INSARAG 2026-2030.',
+ 'Tesis de Yanko Morales Alarcón (2020), Universidad de Chile.',
+ 'Brzev, Astroza y Moroni (2010); Blondet, Villa García y Brzev (2003); NCh 1198:2014, según INFOR (2020).',
+ 'Los datos, tablas, procedimientos y sistemas de marcaje de esas fuentes.']],
+['Programas y letras de terceros','Conservan su propia licencia, que este aviso no cambia:',[
+ 'Tipografía Barlow, © 2017 The Barlow Project Authors, licencia SIL Open Font License 1.1.',
+ 'El texto completo está en la carpeta fuente/vendor del repositorio.']],
+['Tus evaluaciones','Los datos que escribes y los informes que generas son tuyos. Este aviso no los alcanza.',[]],
+['Sin respaldo oficial','Esta guía no es una publicación oficial de las instituciones citadas ni cuenta con su respaldo.',[]]];
+const PIE_DER='© '+ANIO+' '+TITULAR+'. Todos los derechos reservados sobre el contenido propio. <a href="#derechos">Derechos y fuentes</a>';
+const derechosHtml=()=>'<h1>Derechos y fuentes</h1>'+DERECHOS.map(([t,p,l])=>'<h2>'+t+'</h2><p>'+p+'</p>'+(l.length?'<ul>'+l.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')).join('');
+const derechosMd=()=>'# Derechos de la guía\n\nEste repositorio **no** tiene licencia abierta.\n\n'+DERECHOS.map(([t,p,l])=>'## '+t+'\n\n'+p+'\n'+(l.length?'\n'+l.map(x=>'- '+x).join('\n')+'\n':'')).join('\n')+'\n<!-- Se genera desde fuente/derechos.js. No lo edites a mano. -->\n';
+
 {const $=s=>document.querySelector(s),H='https://and-rh.github.io/guia-campo-usar/#ap-',esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const NF={G:'GOA 2022, página ',B:'BRU, lección ',R:'RUPEC, lección ',F:'FEMA 1C, página ',N:'NIST 12-917-18, página ',I:'INSARAG 2026',M:'FEMA 306, página impresa ',T:'Morales Alarcón, U. de Chile 2020, página impresa '};
 const c=t=>t.replace(/\[([GBRFNICAMPT])(\d?)(?::([\w-]+))?\]/g,(q,f,l,p)=>{const x='FNICAP'.includes(f),n={G:'GOA '+p,B:`BRU L${l} p. ${p}`,R:`RUPEC L${l} p. ${p}`,F:'FEMA 1C p. '+p,N:'NIST p. '+p,I:'INSARAG 2026',C:'Brzev 2010 p. '+p,A:'Blondet 2003 p. '+p,M:'FEMA 306 p. '+p,T:'Tesis U. Chile p. '+p,P:'NCh 1198'}[f];return `<span class="ci${x?' x':''}" title="${x?'Por cotejar con la página original':NF[f]+(l?l+', página ':'')+(p||'')}">${n}</span>`});
@@ -198,7 +232,7 @@ const hero=`<svg viewBox="0 0 440 430" preserveAspectRatio="xMidYMax slice" role
 // piezas
 const in_=(k,t,a='')=>`<label>${t}<input id="e-${k}" data-e="${k}" value="${esc(E()[k])}" ${a}></label>`,sel=(k,t,o)=>`<label>${t}<select id="e-${k}" data-e="${k}"><option value="">Elegir</option>${o.map(([v,n])=>`<option value="${v}" ${E()[k]===v?'selected':''}>${n}</option>`).join('')}</select></label>`;
 const rad=(n,v,o,cl='')=>`<div class="op ${cl}" role="radiogroup">${o.map(([a,b])=>`<label><input type="radio" name="${n}" id="${n}-${a}" value="${a}" ${v===a?'checked':''}><span>${b}</span></label>`).join('')}</div>`;
-const SRC=`<p class="pie">Borrador para revisión de un ingeniero estructural con experiencia USAR. No reemplaza su criterio ni las órdenes del mando. Las citas con línea punteada son de documentos que aún falta cotejar con la página original.</p>`;
+const SRC=`<p class="pie">Borrador para revisión de un ingeniero estructural con experiencia USAR. No reemplaza su criterio ni las órdenes del mando. Las citas con línea punteada son de documentos que aún falta cotejar con la página original.</p><p class="pie">${PIE_DER}</p>`;
 const items=a=>`<ul>${a.map(x=>`<li>${c(x)}</li>`).join('')}</ul>`;
 
 const BOR=`<div class="bor" role="note"><b>Borrador: no usar todavía en una emergencia real.</b> Falta que lo revise un ingeniero estructural con experiencia USAR.</div>`,LOC=window.WEB?`<h2>Úsala sin señal</h2><p>Ábrela una vez con internet y quedará guardada. Para tenerla como aplicación:</p><ul><li><b>Android, en Chrome:</b> menú de tres puntos, “Agregar a la pantalla principal”.</li><li><b>iPhone, en Safari:</b> Compartir, “Agregar a inicio”.</li></ul><p>Las evaluaciones quedan solo en tu teléfono. No se envían a ninguna parte. Guarda el PDF de cada una.</p>`:'';
@@ -241,6 +275,7 @@ relevo:()=>`<h1>Réplicas, reevaluación y relevo</h1><h2>Vuelve a evaluar cuand
 <h2>Informe de ${esc(E().nom||'este edificio')}</h2>${inf()}
 <h2>Lo que se espera de ti</h2>${items(['Identificar peligros, proponer alternativas y diseñar la mitigación [G:9-10]','Vigilar la estabilidad mientras cambian las condiciones [G:9-10]','Encontrar espacios donde pueda haber víctimas y la ruta más eficiente [G:9-10]','Ubicar maquinaria pesada y apoyar el retiro de escombros [G:9-10]','Informar al equipo antes de entrar. Decide el mando. [G:9-8]'])}`,
 
+derechos:derechosHtml,
 fuentes:()=>`<h1>Diferencias y fuentes</h1><h2>Donde los manuales no coinciden</h2><table class="st"><thead><tr><th>Tema</th><th>Qué dice cada uno</th><th>Mientras tanto</th></tr></thead>${DIF.map(r=>`<tr><td>${r[0]}</td><td>${c(r[1])}</td><td>${r[2]}</td></tr>`).join('')}</table>
 <h2>Lo que falta</h2><ul><li>Que un ingeniero valide las fichas de muros de hormigón, albañilería confinada y adobe, y el factor de 58% para pino radiata.</li><li>Límites de alerta y alarma del grupo.</li><li>Revisión y firma de un ingeniero estructural con experiencia USAR.</li></ul>
 <h2>Fuentes</h2><ul><li><b>GOA 2022:</b> guía de campo del especialista en estructuras, Cuerpo de Ingenieros de EE.UU. y FEMA, edición 9. Página impresa.</li><li><b>BRU:</b> manual de Búsqueda y Rescate Urbano, Academia Nacional de Bomberos de Chile. Página del PDF.</li><li><b>RUPEC:</b> Rescate Urbano Pesado en Estructuras Colapsadas, misma academia. Página del PDF.</li><li><a href="https://www.fema.gov/pdf/emergency/usr/module1c.pdf">FEMA, módulo 1C</a>: técnico en colapso estructural. Por cotejar.</li><li><a href="https://insarag-guidelines.netlify.app">INSARAG 2026-2030</a>: triage y marcaje.  Por cotejar.</li><li><a href="https://www.confinedmasonry.org/wp-content/uploads/2013/11/Damage-observations-confined-masonry-Chile-earthquake_Oct_20_2010.pdf">Brzev, Astroza y Moroni, 2010</a>: albañilería confinada en el terremoto de Chile. Por cotejar.</li><li><a href="https://world-housing.net/wp-content/uploads/2011/06/Adobe_Tutorial_English_Blondet.pdf">Blondet, Villa García y Brzev, 2003</a>: construcción de adobe. Por cotejar.</li><li><a href="https://mitigation.eeri.org/files/fema-306.pdf">FEMA 306, 1999</a>: daño en muros de hormigón y albañilería. Página impresa.</li><li><b>Tesis U. de Chile:</b> Yanko Morales Alarcón, 2020, metodología de inspección de daño sísmico en edificios de muros de hormigón armado. Página impresa.</li><li>NCh 1198:2014, pino radiata, según <a href="https://www.madera21.cl/wp-content/uploads/2025/03/REQUISITOS-MADERA-PINO-RADIATA-ASERRADA-PARA-CONSTRUCCION-1.pdf">INFOR, 2020</a>: grado G2, seco, 6,5 MPa a lo largo de la fibra y 2,5 MPa a través. Por cotejar.</li></ul><p>Las cargas de la GOA vienen en libras y pies. Aquí se convirtieron a kilos y metros, redondeando hacia abajo.</p>`};
@@ -442,7 +477,7 @@ const puntos=()=>{const e=E();return e.pts.map((p,i)=>{const z=est(p);return `<d
 const fx=n=>isFinite(n)?String(+n.toFixed(2)).replace('.',','):'sin dato';
 
 const NAV=[['inicio','Inicio'],['evaluar','Evaluar'],['danos','Daños'],['edificios','Edificios'],['riesgo','Riesgo'],['apuntalar','Apuntalar'],['monitoreo','Monitoreo'],['triage','Triage'],['relevo','Relevo'],['fuentes','Fuentes']];
-const ver=()=>{let h=location.hash.slice(1)||'inicio';if(!V[h])h='inicio';$('nav div').innerHTML=NAV.map(([a,b])=>`<a href="#${a}" ${a===h?'aria-current="page"':''}>${b}</a>`).join('');const e=E();$('main').innerHTML=(h!=='evaluar'&&h!=='inicio'&&(e.nom||Object.keys(e.r).length)?`<a class="bt vu" href="#evaluar">Volver a la evaluación${e.nom?' de '+esc(e.nom):''}</a>`:'')+V[h]()+(h==='evaluar'?'':SRC);const n=$('nav [aria-current]');n.parentNode.scrollLeft=n.offsetLeft-60};
+const ver=()=>{let h=location.hash.slice(1)||'inicio';if(!V[h])h='inicio';$('nav div').innerHTML=NAV.map(([a,b])=>`<a href="#${a}" ${a===h?'aria-current="page"':''}>${b}</a>`).join('');const e=E();$('main').innerHTML=(h!=='evaluar'&&h!=='inicio'&&(e.nom||Object.keys(e.r).length)?`<a class="bt vu" href="#evaluar">Volver a la evaluación${e.nom?' de '+esc(e.nom):''}</a>`:'')+V[h]()+(h==='evaluar'?'':SRC);const n=$('nav [aria-current]');if(n)n.parentNode.scrollLeft=n.offsetLeft-60};
 const re=()=>{const y=scrollY,a=document.activeElement?.id;g();ver();scrollTo(0,y);if(a)document.getElementById(a)?.focus({preventScroll:true})};
 const fresco=()=>{g();const q=(s,f)=>{const x=$(s);if(x)x.innerHTML=f()};q('#avi',avisos);q('#nivt',nivt);q('#marca',marca)};
 const obj=(e,k)=>k.startsWith('x.')?e.x[k.slice(2)]:hob(e,k);

@@ -41,6 +41,12 @@ Cada dato lleva su cita y página. La guía no es una publicación oficial de es
 
 Para armar cada apuntalamiento: [Guía de campo USAR](https://and-rh.github.io/guia-campo-usar/).
 
+## Derechos
+
+Todos los derechos reservados sobre el contenido propio. Este repositorio **no** tiene licencia abierta: que sea público permite verlo, no reutilizarlo. El detalle, con lo que pertenece a otros, está en [LICENSE.md](LICENSE.md).
+
+Para cambiar a nombre de quién va, edita `TITULAR` en `fuente/derechos.js` y genera la página.
+
 ## Cambiar la guía
 
 El contenido está en `fuente/`: `datos.js` (edificios, daños y apuntalamientos), `preguntas.js` (preguntas de la evaluación) e `insarag.js` (marcaje). Con Node instalado:
