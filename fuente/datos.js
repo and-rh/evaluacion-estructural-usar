@@ -1,15 +1,15 @@
-// Citas: [G:1-3] GOA 2022 · [B4:21] BRU lección:página PDF · [R7:8] RUPEC · [F:15] FEMA 1C · [N:2-8] NIST · [I] INSARAG 2026. F, N e I se leyeron con herramienta y quedan "por cotejar".
+// Citas: [T:15] tesis U. de Chile, página impresa (PDF = +10) · [M:102] FEMA 306, página impresa (PDF = +20) · [G:1-3] GOA 2022 · [B4:21] BRU lección:página PDF · [R7:8] RUPEC · [F:15] FEMA 1C · [N:2-8] NIST · [I] INSARAG 2026. F, N e I se leyeron con herramienta y quedan "por cotejar".
 const TIPOS=[
 {id:'hormigon',t:'Hormigón armado, marcos y losas',f:'Falla de golpe si es antiguo o mal confinado',
  c:'Marcos de hormigón hechos en obra, hasta 12 pisos, con pocos muros. Las uniones viga con columna y el corte en columnas llevan a colapso parcial o en panqueque. [G:1-10]',
  m:['Uniones de viga con columna, sobre y bajo cada piso [G:1-11]','Columnas con hormigón mal confinado, como un canasto vacío [G:1-11] [B4:19]','Grietas diagonales en vigas y grietas en la losa junto a las columnas [G:1-11]','Muros de relleno de ladrillo y objetos pesados adosados [G:1-11]','Grietas en muros y escaleras de hormigón [G:1-11]'],
  x:['Losa plana con escombros encima: puede perforarse de golpe sobre la columna. Las grietas que avisan se ven desde arriba y los escombros las tapan. [B4:19]','En réplicas hay más colapso, caída de trozos y movimiento de la pila. [G:1-11]'],
  r:['Apuntala o evita losas, vigas y columnas muy agrietadas [G:1-11]','Apuntala o evita losas sobrecargadas [G:1-11]','Retira o apuntala muros y pisos inestables [G:1-11]'],a:['losa','viga']},
-{id:'muros',t:'Edificio chileno de muros de hormigón',f:'El más común en altura. Los manuales del grupo no lo tratan aparte',gap:1,
- c:'Departamentos con muchos muros de 20 a 30 cm y losas planas de unos 6 a 8 m. [N:2-7] [N:2-8]',
- m:['Extremos de los muros: en 2010 se dañaron los bordes sin confinar [N:2-8]','Dinteles bajos sobre las puertas, con poca armadura [N:2-8]','Grietas en muros y escaleras [G:1-11]','Estado de las losas en cada piso [G:9-16]'],
- x:['Un muro con grietas diagonales puede conservar mucha resistencia. Si la grieta se abre, caen trozos y la armadura queda doblada a la vista, ya no es confiable. [F:4]'],
- r:['Usa las medidas de hormigón armado hasta que un ingeniero del grupo defina las propias [G:1-11]'],a:['losa','viga']},
+{id:'muros',t:'Edificio chileno de muros de hormigón',f:'El más común en altura. El daño se concentra abajo',gap:2,
+ c:'Departamentos con muchos muros de hormigón armado y un núcleo de escaleras y ascensores. Como hay tantos muros, el edificio depende menos de cada uno. [T:11]',
+ m:['Primer piso y primer subterráneo, donde están los estacionamientos: ahí aparece el daño más común [T:12]','Muros en T: el daño más severo está en el extremo libre, donde termina el alma [T:15]','Bordes y base de los muros: trozos caídos y armadura a la vista [T:62]','Muros que cambian de largo o se cortan entre un piso y otro [T:18]','Dinteles, y losas junto a las puertas y a lo largo del pasillo [T:98] [T:124]','Último piso, si el muro cambia de largo ahí [T:124]'],
+ x:['Lo más visto en 2010: el muro se aplasta en un extremo y se abre una grieta horizontal. Cae el recubrimiento y la armadura queda expuesta a doblarse. [T:15]','Es una falla frágil si el borde no tiene buen confinamiento. [T:14]','El muro puede deslizarse en la junta de construcción, entre un piso y otro. [T:16]','Armadura cortada: el muro ya no es confiable. [M:23] [M:97]','Las grietas en losas que hacen de dintel no ponían en riesgo el edificio Antígona de Viña del Mar. Es un solo caso: revisa si la losa está hundida. [T:100]'],
+ r:['Armadura doblada o cortada: trata el muro como apoyo vertical perdido. Criterio de esta guía.','Apuntala las losas a los dos lados de ese muro, o evita la zona. Criterio de esta guía.','Revisa el subterráneo antes de apoyar postes en el primer piso, y lleva el apuntalamiento hasta el suelo si está dañado. [G:2-4]','Protege puertas con dintel dañado con apuntalamiento de vano [G:2-50]'],a:['losa','viga','vano']},
 {id:'albanileria',t:'Albañilería sin refuerzo',f:'Frágil. Los muros caen hacia afuera',
  c:'Muros exteriores de ladrillo con pisos y techo de madera. Se separan del techo y los pisos, caen y arrastran lo que sostenían. [G:1-4]',
  m:['Parapetos y adornos sueltos o quebrados [G:1-5]','Unión de muros exteriores con techo y pisos [G:1-5]','Esquinas y aberturas agrietadas, hojas de muro despegadas [G:1-5]','Techo o pisos sin apoyo [G:1-5]'],
@@ -56,9 +56,14 @@ const DANOS=[
 {d:'flexion',t:'Grietas finas y rectas bajo la viga',p:'Flexión normal. Si siguen finas como un pelo, la viga trabaja como debe. [F:2]',n:'Márcalas y vigila si crecen [F:17]',s:1},
 {d:'canasto',t:'Columna como canasto vacío',p:'El hormigón del centro se salió y queda la armadura. La columna perdió su apoyo. [G:1-11] [B4:19]',n:'Evita la zona. Apuntala las vigas que llegan a ella [G:1-11]',s:3},
 {d:'muro',t:'Muro con grietas en X',p:'Sismo de ida y vuelta. Puede conservar resistencia mientras la grieta no se abra ni se vea armadura doblada. [F:2] [F:4]',n:'Revisa los bordes y mide la grieta en cada turno [G:9-16] [F:17]',s:2},
-{d:'borde',t:'Borde de muro reventado',p:'Daño típico en edificios chilenos en 2010: bordes sin confinar. [N:2-8]',n:'Trátalo como pérdida de apoyo vertical hasta evaluarlo. Criterio de esta guía.',s:3},
+{d:'borde',t:'Borde de muro con armadura doblada',p:'El extremo se aplastó y perdió hormigón. Fue la falla más vista en edificios chilenos en 2010. [T:15] [T:62]',n:'Trátalo como apoyo vertical perdido. Apuntala las losas a los dos lados o evita la zona. Criterio de esta guía.',s:3},
+{d:'mhBor',t:'Borde de muro roto, armadura recta',p:'Se cayó el hormigón del extremo, pero la armadura sigue derecha. [T:62] FEMA pide descubrir y revisar la armadura cuando hay trozos caídos en el borde. [M:102]',n:'Retira lo suelto sin golpear el muro y mira si hay barras dobladas. Criterio de esta guía.',s:3},
+{d:'mhHor',t:'Grieta horizontal de lado a lado en un muro',p:'Con hormigón molido en la grieta, indica que el muro se deslizó. [T:61] [M:101]',n:'Mide si la parte de arriba quedó corrida y vigila si avanza. Criterio de esta guía.',s:3},
+{d:'dinX',t:'Dintel de hormigón con grietas diagonales',p:'Corte en la viga corta que une dos muros sobre una puerta. [M:105]',n:'Apuntala el vano antes de pasar [G:2-50]',s:3},
 {d:'losa',t:'Grietas en la losa alrededor de la columna',p:'La losa puede perforarse de golpe. Se ven mejor desde arriba y los escombros las tapan. [B4:19]',n:'Alivia o evita la carga y apuntala [G:1-11]',s:3},
-{d:'escalera',t:'Grieta en escalera en el ladrillo',p:'Corte que sigue las juntas. Sin refuerzo, el muro puede fallar de golpe. [F:4]',n:'Apuntala el muro con inclinados o mantente lejos [G:1-5]',s:3},
+{d:'escalera',t:'Grieta en escalera en el ladrillo',p:'Sigue las juntas. Si solo desliza, cede de a poco. Al principio se confunde con la que falla de golpe. [M:168] [M:174]',n:'Apuntala el muro con inclinados o mantente lejos [G:1-5]',s:3},
+{d:'ladX',t:'Grieta diagonal que parte los ladrillos',p:'Muchas veces aparece de golpe y el muro pierde rápido su capacidad de sostener peso. [M:174]',n:'Apuntala lo que sostiene o mantente lejos. Criterio de esta guía.',s:3},
+{d:'ladH',t:'Grieta horizontal a media altura en un muro de ladrillo',p:'El muro se dobla hacia afuera y puede volcarse. Les pasa más a los muros delgados y a los de arriba. [M:180]',n:'Apuntala el muro con inclinados o mantente lejos [G:1-5]',s:3},
 {d:'blando',t:'Primer piso ladeado',p:'El piso bajo cede de lado y empeora con cada réplica. [G:1-3]',n:'Apuntalamiento lateral y monitoreo [G:1-3] [B4:16]',s:3}];
 
 // cap en libras (GOA), se muestran en kg; h = altura máx. en pies
@@ -90,6 +95,8 @@ const CASOS=[
 {id:'bajo',t:'Poco espacio o carga que se levanta',d:'No cabe un poste',s:['caja'],o:'Para levantar y asegurar de a poco, limita el alto a 2 veces el ancho. [G:4-23]'}];
 
 const DIF=[
+['Armadura doblada en el borde de un muro','Tesis U. de Chile: nivel V, el más alto. FEMA 306: daño “Heavy”, el segundo más alto, y deja el más alto para la armadura cortada. [T:57] [M:102] [M:97]','Trata las dos como apoyo perdido. Criterio de esta guía'],
+['Ancho de grieta diagonal en un muro','Tesis U. de Chile: sobre 2 mm es nivel IV en su tabla y sobre 3 mm en su catálogo. FEMA 306: daño “Heavy” entre 3 y 10 mm. [T:57] [T:60] [M:99]','No decidas por milímetros. Mira si caen trozos y cómo está la armadura'],
 ['Pisos sanos bajo una losa de hormigón dañada','BRU y RUPEC: 2. GOA 2022: 3. [B4:29] [R7:7] [G:2-3]','Usa 3 hasta que el grupo decida'],
 ['Pisos sanos bajo un piso de acero dañado','BRU: 1. RUPEC y GOA: 2. [B4:29] [R7:7] [G:2-3]','Usa 2'],
 ['Inclinado aéreo','BRU: clase 3 y 1.135 kg. GOA: clase 1 y 454 kg. [B4:47] [G:3-12]','Usa clase 1 y 454 kg'],
